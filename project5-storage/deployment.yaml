@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project5-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project5-web
+  template:
+    metadata:
+      labels:
+        app: project5-web
+    spec:
+      containers:
+        - name: web
+          image: project5-web
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: counter-storage
+              mountPath: /app/data
+      volumes:
+        - name: counter-storage
+          hostPath:
+            path: /tmp/project5-data

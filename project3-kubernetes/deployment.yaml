@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project3-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project3-web
+  template:
+    metadata:
+      labels:
+        app: project3-web
+    spec:
+      containers:
+        - name: web
+          image: project3-web
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000

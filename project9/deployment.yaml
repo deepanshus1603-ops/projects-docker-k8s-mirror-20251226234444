@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project9-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project9-web
+  template:
+    metadata:
+      labels:
+        app: project9-web
+    spec:
+      containers:
+        - name: web
+          image: project9-web
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000

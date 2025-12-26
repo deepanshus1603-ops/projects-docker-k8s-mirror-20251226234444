@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project4b-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project4b-web
+  template:
+    metadata:
+      labels:
+        app: project4b-web
+    spec:
+      containers:
+        - name: web
+          image: project4b-web
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: project4b-secret
+

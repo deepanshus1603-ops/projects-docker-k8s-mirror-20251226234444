@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project4a-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project4a-web
+  template:
+    metadata:
+      labels:
+        app: project4a-web
+    spec:
+      containers:
+        - name: web
+          image: project4a-web
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: project4a-config
+

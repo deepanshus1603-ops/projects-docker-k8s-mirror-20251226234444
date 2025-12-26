@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: project5-web-service
+spec:
+  type: NodePort
+  selector:
+    app: project5-web
+  ports:
+    - port: 5000
+      targetPort: 5000
+      nodePort: 30010
